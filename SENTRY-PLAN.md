@@ -42,4 +42,4 @@ Keep src/core pure (no DOM); UI in src/ui and CLI in src/cli consume it; expose 
 - [x] 13. Fix README plugin example (or core signatures) so createGame/runHeadless match the documented object-arg form and verify the example runs
 - [x] 14. Validate --dt (and --steps/--seed) in the CLI and reject or clamp invalid values with a clear error
 - [x] 15. Add world bounds or camera/wrap handling so the player marker stays visible in the 100x100 canvas
-- [ ] 16. Add a test asserting the README plugin example output is well-formed
+- [x] 16. Add a test asserting the README plugin example output is well-formed
