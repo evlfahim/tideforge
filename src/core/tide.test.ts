@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { tidePressureAt } from './tide';
+import { tidePressureAt } from './tide.ts';
 
 describe('tidePressureAt', () => {
   it('is deterministic for the same inputs', () => {

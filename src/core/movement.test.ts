@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { move } from './movement';
-import { createPlayer } from './types';
+import { move } from './movement.ts';
+import { createPlayer } from './types.ts';
 
 describe('move', () => {
   it('is deterministic', () => {

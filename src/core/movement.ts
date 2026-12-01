@@ -1,4 +1,4 @@
-import { Player } from './types';
+import type { Player } from './types.ts';
 
 export interface MoveOptions {
   tideForce?: number;

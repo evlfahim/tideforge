@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { createGameState } from './types';
-import { step, run } from './loop';
+import { createGameState } from './types.ts';
+import { step, run } from './loop.ts';
 
 describe('step', () => {
   it('advances time by dt', () => {

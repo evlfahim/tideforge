@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createRNG, createPlayer, createGameState } from './types';
+import { createRNG, createPlayer, createGameState } from './types.ts';
 
 describe('createRNG', () => {
   it('is deterministic for the same seed', () => {

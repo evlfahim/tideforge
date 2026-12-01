@@ -1,7 +1,8 @@
-import { GameState } from './types';
-import { tidePressureAt } from './tide';
-import { heatAt } from './heat';
-import { move, MoveOptions } from './movement';
+import type { GameState } from './types.ts';
+import { tidePressureAt } from './tide.ts';
+import { heatAt } from './heat.ts';
+import { move } from './movement.ts';
+import type { MoveOptions } from './movement.ts';
 
 /**
  * Advance the game state by dt seconds.

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { heatAt } from './heat';
+import { heatAt } from './heat.ts';
 
 describe('heatAt', () => {
   it('is deterministic for the same inputs', () => {

@@ -33,7 +33,7 @@ Keep src/core pure (no DOM); UI in src/ui and CLI in src/cli consume it; expose 
 - [x] 4. Implement heatAt(x,y,t) in src/core/heat.ts; add heat.test.ts and run npm test
 - [x] 5. Implement move(player, tide, heat, dt) in src/core/movement.ts; add movement.test.ts and run npm test
 - [x] 6. Implement step(state, dt) deterministic loop in src/core/loop.ts; add loop.test.ts and run npm test
-- [ ] 7. Add src/cli/run.ts with `tideforge run --seed --steps` printing JSON summary; add cli.test.ts and run npm test
+- [x] 7. Add src/cli/run.ts with `tideforge run --seed --steps` printing JSON summary; add cli.test.ts and run npm test
 - [ ] 8. Add index.html, src/ui/main.ts and src/ui/render.ts canvas overlays for tide and heat; run npm run build
 - [ ] 9. Add src/core/plugin.ts with createGame/registerPlugin/runHeadless; add plugin.test.ts and run npm test
 - [ ] 10. Add example plugin in examples/heat-boost.ts and verify it loads via npm test

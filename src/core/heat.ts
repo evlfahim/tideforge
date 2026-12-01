@@ -1,4 +1,4 @@
-import { createRNG } from './types';
+import { createRNG } from './types.ts';
 
 /**
  * Deterministic heat field.
