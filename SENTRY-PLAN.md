@@ -27,7 +27,7 @@ TypeScript + Vite + Vitest, plain HTML/canvas UI, Node CLI; no paid services
 Keep src/core pure (no DOM); UI in src/ui and CLI in src/cli consume it; expose createGame/registerPlugin/runHeadless from src/core/index.ts so a plugin can wrap the engine without touching the canvas
 
 ## Steps
-- [ ] 1. npm init -y && npm i -D typescript vite vitest && npm pkg set scripts.test="vitest run" scripts.build="vite build" && npm test
+- [x] 1. npm init -y && npm i -D typescript vite vitest && npm pkg set scripts.test="vitest run" scripts.build="vite build" && npm test
 - [ ] 2. Create src/core/types.ts and src/core/index.ts with TideState, HeatState, Player and a seeded RNG; add src/core/types.test.ts and run npm test
 - [ ] 3. Implement tidePressureAt(x,y,t) in src/core/tide.ts; add tide.test.ts and run npm test
 - [ ] 4. Implement heatAt(x,y,t) in src/core/heat.ts; add heat.test.ts and run npm test
