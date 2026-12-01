@@ -28,7 +28,7 @@ Keep src/core pure (no DOM); UI in src/ui and CLI in src/cli consume it; expose 
 
 ## Steps
 - [x] 1. npm init -y && npm i -D typescript vite vitest && npm pkg set scripts.test="vitest run" scripts.build="vite build" && npm test
-- [ ] 2. Create src/core/types.ts and src/core/index.ts with TideState, HeatState, Player and a seeded RNG; add src/core/types.test.ts and run npm test
+- [x] 2. Create src/core/types.ts and src/core/index.ts with TideState, HeatState, Player and a seeded RNG; add src/core/types.test.ts and run npm test
 - [ ] 3. Implement tidePressureAt(x,y,t) in src/core/tide.ts; add tide.test.ts and run npm test
 - [ ] 4. Implement heatAt(x,y,t) in src/core/heat.ts; add heat.test.ts and run npm test
 - [ ] 5. Implement move(player, tide, heat, dt) in src/core/movement.ts; add movement.test.ts and run npm test
