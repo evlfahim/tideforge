@@ -38,4 +38,4 @@ Keep src/core pure (no DOM); UI in src/ui and CLI in src/cli consume it; expose 
 - [x] 9. Add src/core/plugin.ts with createGame/registerPlugin/runHeadless; add plugin.test.ts and run npm test
 - [x] 10. Add example plugin in examples/heat-boost.ts and verify it loads via npm test
 - [x] 11. Run npm test && npm run build && node src/cli/run.ts --seed 1 --steps 100
-- [ ] 12. Write README.md with local run, CLI usage, and how to wrap the core as a plugin
+- [x] 12. Write README.md with local run, CLI usage, and how to wrap the core as a plugin

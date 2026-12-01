@@ -6,7 +6,9 @@
   "scripts": {
     "test": "vitest run",
     "build": "vite build",
-    "cli": "node --experimental-strip-types src/cli/run.ts"
+    "cli": "node --experimental-strip-types src/cli/run.ts",
+    "dev": "vite",
+    "preview": "vite preview"
   },
   "keywords": [],
   "author": "",
