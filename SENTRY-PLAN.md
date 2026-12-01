@@ -35,7 +35,7 @@ Keep src/core pure (no DOM); UI in src/ui and CLI in src/cli consume it; expose 
 - [x] 6. Implement step(state, dt) deterministic loop in src/core/loop.ts; add loop.test.ts and run npm test
 - [x] 7. Add src/cli/run.ts with `tideforge run --seed --steps` printing JSON summary; add cli.test.ts and run npm test
 - [x] 8. Add index.html, src/ui/main.ts and src/ui/render.ts canvas overlays for tide and heat; run npm run build
-- [ ] 9. Add src/core/plugin.ts with createGame/registerPlugin/runHeadless; add plugin.test.ts and run npm test
+- [x] 9. Add src/core/plugin.ts with createGame/registerPlugin/runHeadless; add plugin.test.ts and run npm test
 - [ ] 10. Add example plugin in examples/heat-boost.ts and verify it loads via npm test
 - [ ] 11. Run npm test && npm run build && node src/cli/run.ts --seed 1 --steps 100
 - [ ] 12. Write README.md with local run, CLI usage, and how to wrap the core as a plugin
