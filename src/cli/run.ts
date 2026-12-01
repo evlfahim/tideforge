@@ -26,9 +26,15 @@ export function parseArgs(argv: string[]): CliArgs {
       if (v === undefined) throw new Error(`Missing value for ${a}`);
       const n = Number(v);
       if (!Number.isFinite(n)) throw new Error(`Invalid number for ${a}: ${v}`);
-      if (a === '--seed') args.seed = Math.floor(n);
-      else if (a === '--steps') args.steps = Math.max(0, Math.floor(n));
-      else args.dt = n;
+      if (a === '--seed') {
+        args.seed = Math.floor(n);
+      } else if (a === '--steps') {
+        if (n < 0) throw new Error(`--steps must be >= 0 (got ${v})`);
+        args.steps = Math.floor(n);
+      } else {
+        if (n <= 0) throw new Error(`--dt must be > 0 (got ${v})`);
+        args.dt = n;
+      }
     } else if (a === 'run') {
       // subcommand, ignore
     } else {

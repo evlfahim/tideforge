@@ -47,3 +47,16 @@ describe('main', () => {
     expect(parsed.steps).toBe(5);
   });
 });
+
+describe('validation', () => {
+  it('rejects negative --steps', () => {
+    expect(() => parseArgs(['--steps', '-1'])).toThrow(/--steps must be >= 0/);
+  });
+  it('rejects zero and negative --dt', () => {
+    expect(() => parseArgs(['--dt', '0'])).toThrow(/--dt must be > 0/);
+    expect(() => parseArgs(['--dt', '-0.5'])).toThrow(/--dt must be > 0/);
+  });
+  it('accepts zero --steps', () => {
+    expect(parseArgs(['--steps', '0']).steps).toBe(0);
+  });
+});
