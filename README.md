@@ -58,8 +58,8 @@ import type { Plugin } from './src/core/index.ts';
 
 export const myPlugin: Plugin = {
   name: 'my-plugin',
-  tide: (x, y, t, seed) => /* override tide pressure */ 0.5,
-  heat: (x, y, t, seed) => /* override heat */ 0.5,
+  tideAt: (x, y, t, seed) => /* override tide pressure */ 0.5,
+  heatAt: (x, y, t, seed) => /* override heat */ 0.5,
   move: (player, tide, heat, dt, opts) => /* override movement */ player,
 };
 ```

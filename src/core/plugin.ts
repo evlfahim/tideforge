@@ -67,13 +67,21 @@ function resolveMove(plugins: Plugin[]) {
     p ? p.move!(player, tide, heat, dt, opts) : move(player, tide, heat, dt, opts);
 }
 
-/** Create a game instance. Plugins (explicit + globally registered) override core rules. */
-export function createGame(seed: number, plugins: Plugin[] = []): Game {
-  const all = [...plugins, ...registry];
+export interface CreateGameOptions {
+  seed: number;
+  plugins?: Plugin[];
+}
+
+/** Create a game instance. Plugins (explicit + globally registered) override core rules.
+ *  Accepts either an options object ({ seed, plugins }) or positional (seed, plugins). */
+export function createGame(options: CreateGameOptions | number, plugins: Plugin[] = []): Game {
+  const opts: CreateGameOptions =
+    typeof options === 'number' ? { seed: options, plugins } : { seed: options.seed, plugins: options.plugins ?? [] };
+  const all = [...opts.plugins!, ...registry];
   const tideFn = resolveTide(all);
   const heatFn = resolveHeat(all);
   const moveFn = resolveMove(all);
-  let state = createGameState(seed);
+  let state = createGameState(opts.seed);
 
   const step = (dt: number, opts: MoveOptions = {}): GameState => {
     const time = state.time + dt;
@@ -106,15 +114,29 @@ export function createGame(seed: number, plugins: Plugin[] = []): Game {
 }
 
 /** Run a headless simulation and return a JSON-serializable summary. */
+export interface RunHeadlessOptions {
+  seed: number;
+  steps: number;
+  dt?: number;
+  plugins?: Plugin[];
+  opts?: MoveOptions;
+}
+
+/** Run a headless simulation and return a JSON-serializable summary.
+ *  Accepts either an options object or positional (seed, steps, dt, plugins, opts). */
 export function runHeadless(
-  seed: number,
-  steps: number,
+  options: RunHeadlessOptions | number,
+  steps?: number,
   dt = 0.1,
   plugins: Plugin[] = [],
   opts: MoveOptions = {},
 ): HeadlessSummary {
-  const game = createGame(seed, plugins);
-  game.run(dt, steps, opts);
+  const o: RunHeadlessOptions =
+    typeof options === 'number'
+      ? { seed: options, steps: steps ?? 0, dt, plugins, opts }
+      : { seed: options.seed, steps: options.steps, dt: options.dt ?? 0.1, plugins: options.plugins ?? [], opts: options.opts ?? {} };
+  const game = createGame({ seed: o.seed, plugins: o.plugins });
+  game.run(o.dt!, o.steps, o.opts);
   const s = game.state;
   const tideFn = resolveTide(game.plugins);
   const heatFn = resolveHeat(game.plugins);
@@ -122,8 +144,8 @@ export function runHeadless(
   const heat = heatFn(s.player.x, s.player.y, s.time, s.seed);
   return {
     seed: s.seed,
-    steps,
-    dt,
+    steps: o.steps,
+    dt: o.dt!,
     time: s.time,
     player: s.player,
     tide,
