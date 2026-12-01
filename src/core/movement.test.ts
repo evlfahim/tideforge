@@ -61,3 +61,22 @@ describe('move', () => {
     expect(move(p, 0, 0.42, 0.1).heat).toBeCloseTo(0.42);
   });
 });
+
+describe('world wrap', () => {
+  it('wraps player position into [-50, 50)', async () => {
+    const { move, wrapPlayer, WORLD_SIZE } = await import('./movement.ts');
+    const p = { x: 60, y: -60, vx: 0, vy: 0, energy: 50, heat: 0 };
+    const w = wrapPlayer(p);
+    expect(w.x).toBeCloseTo(-40);
+    expect(w.y).toBeCloseTo(40);
+    expect(WORLD_SIZE).toBe(100);
+  });
+
+  it('move wraps out-of-bounds positions', async () => {
+    const { move } = await import('./movement.ts');
+    const p = { x: 49, y: 0, vx: 100, vy: 0, energy: 50, heat: 0 };
+    const next = move(p, 1, 0, 1);
+    expect(next.x).toBeGreaterThanOrEqual(-50);
+    expect(next.x).toBeLessThan(50);
+  });
+});

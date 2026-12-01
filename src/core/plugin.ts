@@ -3,7 +3,7 @@ import type { MoveOptions } from './movement.ts';
 import { createGameState } from './types.ts';
 import { tidePressureAt } from './tide.ts';
 import { heatAt } from './heat.ts';
-import { move } from './movement.ts';
+import { move, wrapPlayer } from './movement.ts';
 
 export interface Plugin {
   name: string;
@@ -87,7 +87,7 @@ export function createGame(options: CreateGameOptions | number, plugins: Plugin[
     const time = state.time + dt;
     const tide = tideFn(state.player.x, state.player.y, time, state.seed);
     const heat = heatFn(state.player.x, state.player.y, time, state.seed);
-    const player = moveFn(state.player, tide, heat, dt, opts);
+    const player = wrapPlayer(moveFn(state.player, tide, heat, dt, opts));
     state = {
       seed: state.seed,
       time,

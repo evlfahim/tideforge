@@ -1,7 +1,7 @@
 import type { GameState } from './types.ts';
 import { tidePressureAt } from './tide.ts';
 import { heatAt } from './heat.ts';
-import { move } from './movement.ts';
+import { move, wrapPlayer } from './movement.ts';
 import type { MoveOptions } from './movement.ts';
 
 /**
@@ -13,7 +13,7 @@ export function step(state: GameState, dt: number, opts: MoveOptions = {}): Game
   const time = state.time + dt;
   const tide = tidePressureAt(state.player.x, state.player.y, time, state.seed);
   const heat = heatAt(state.player.x, state.player.y, time, state.seed);
-  const player = move(state.player, tide, heat, dt, opts);
+  const player = wrapPlayer(move(state.player, tide, heat, dt, opts));
   return {
     seed: state.seed,
     time,

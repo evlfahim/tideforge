@@ -1,5 +1,14 @@
 import type { Player } from './types.ts';
 
+export const WORLD_SIZE = 100;
+
+/** Wrap a player position into the [-50, 50) world box (toroidal world). */
+export function wrapPlayer(player: Player): Player {
+  const half = WORLD_SIZE / 2;
+  const wrap = (v: number) => ((v + half) % WORLD_SIZE + WORLD_SIZE) % WORLD_SIZE - half;
+  return { ...player, x: wrap(player.x), y: wrap(player.y) };
+}
+
 export interface MoveOptions {
   tideForce?: number;
   heatBend?: number;
@@ -47,5 +56,8 @@ export function move(
   else energy += (0.5 - h) * coolBoost * dt;
   energy = Math.max(0, Math.min(100, energy));
 
-  return { x, y, vx, vy, energy, heat: h };
+  const half = WORLD_SIZE / 2;
+  const wrap = (v: number) => ((v + half) % WORLD_SIZE + WORLD_SIZE) % WORLD_SIZE - half;
+  return { x: wrap(x), y: wrap(y), vx, vy, energy, heat: h };
 }
+
