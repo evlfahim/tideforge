@@ -2,7 +2,33 @@
 
 A local-first browser runner where tide pressure and heat are the physics that move the player, not decoration.
 
-## Local run
+## Screenshots
+
+No screenshots yet — run `npm run dev` and open the printed URL to see the canvas UI (tide/heat overlays + player marker).
+
+## Why TideForge
+
+| Tool | What it does | What it lacks |
+| --- | --- | --- |
+| Generic runners | Execute code without modeling the environment | No environment physics |
+| browser-perf-runner | PR-triggered perf checks | No game-like simulation |
+| browserstack-runner | CLI/config | No deterministic core or plugin seam |
+| wasm-server-runner | cargo-run style local serving | No game mechanics |
+| testplane / uvu / karma | Strong test/browser orchestration | No domain model |
+
+TideForge combines a deterministic seeded tide-pressure field, a heat field that bends movement and drains/boosts energy, a pure TypeScript core, a canvas UI, a JSON CLI, and a plugin API — in one small local-first package.
+
+## Features
+
+- Deterministic seeded tide-pressure field
+- Heat field that bends movement and drains/boosts energy
+- Pure TypeScript core with no DOM dependency
+- Browser canvas UI with tide/heat overlays
+- CLI runner that prints JSON run summaries
+- Plugin API for custom tide/heat/movement rules
+- Vitest unit tests plus a build smoke check
+
+## Install & run
 
 ```bash
 npm install
@@ -16,8 +42,6 @@ npm run build
 npm run preview
 ```
 
-The canvas UI shows the tide-pressure and heat overlays plus the player marker, with seed/reset/pause controls.
-
 ## CLI usage
 
 ```bash
@@ -28,7 +52,7 @@ node --experimental-strip-types src/cli/run.ts run --seed 1 --steps 100 --dt 0.1
 
 Prints a JSON summary: `seed`, `steps`, `dt`, `time`, final `player` (x, y, vx, vy, energy, heat), and the `tide`/`heat` values at the final position.
 
-Options: `--seed <int>` (default 1), `--steps <int>` (default 100), `--dt <float>` (default 0.1).
+Options: `--seed <int>` (default 1), `--steps <int>` (default 100, must be >= 0), `--dt <float>` (default 0.1, must be > 0).
 
 ## Tests & build
 
