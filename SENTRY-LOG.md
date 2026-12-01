@@ -1,2 +1,3 @@
 - 2026-12-01 14:34 Step 1 done: Initialized package.json (tideforge), installed typescript/vite/vitest, set test/build scripts. npm test runs vitest but exits 1 with "No test files found" since no tests exist yet (expected; types.test.ts arrives in step 2).
 - 2026-12-01 10:35 Step 2 done: src/core/types.ts (TideState, HeatState, Player, GameState, seeded RNG, createPlayer/createGameState), src/core/index.ts re-export, types.test.ts (5 tests). npm test passes.
+- 2026-12-01 14:35 Step 2 done: Created src/core/types.ts with TideState, HeatState, Player, GameState, seeded RNG (mulberry32-style), createPlayer/createGameState; src/core/index.ts re-exports; types.test.ts with 5 tests; npm test passes (5/5).
