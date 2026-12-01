@@ -31,7 +31,7 @@ Keep src/core pure (no DOM); UI in src/ui and CLI in src/cli consume it; expose 
 - [x] 2. Create src/core/types.ts and src/core/index.ts with TideState, HeatState, Player and a seeded RNG; add src/core/types.test.ts and run npm test
 - [x] 3. Implement tidePressureAt(x,y,t) in src/core/tide.ts; add tide.test.ts and run npm test
 - [x] 4. Implement heatAt(x,y,t) in src/core/heat.ts; add heat.test.ts and run npm test
-- [ ] 5. Implement move(player, tide, heat, dt) in src/core/movement.ts; add movement.test.ts and run npm test
+- [x] 5. Implement move(player, tide, heat, dt) in src/core/movement.ts; add movement.test.ts and run npm test
 - [ ] 6. Implement step(state, dt) deterministic loop in src/core/loop.ts; add loop.test.ts and run npm test
 - [ ] 7. Add src/cli/run.ts with `tideforge run --seed --steps` printing JSON summary; add cli.test.ts and run npm test
 - [ ] 8. Add index.html, src/ui/main.ts and src/ui/render.ts canvas overlays for tide and heat; run npm run build

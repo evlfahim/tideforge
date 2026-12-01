@@ -2,3 +2,4 @@
 - 2026-12-01 10:35 Step 2 done: src/core/types.ts (TideState, HeatState, Player, GameState, seeded RNG, createPlayer/createGameState), src/core/index.ts re-export, types.test.ts (5 tests). npm test passes.
 - 2026-12-01 14:35 Step 2 done: Created src/core/types.ts with TideState, HeatState, Player, GameState, seeded RNG (mulberry32-style), createPlayer/createGameState; src/core/index.ts re-exports; types.test.ts with 5 tests; npm test passes (5/5).
 - 2026-12-01 14:35 Step 3 done: Implemented tidePressureAt(x,y,t,seed) in src/core/tide.ts (deterministic seeded sum of sines, clamped to [-1,1]), added tide.test.ts (4 tests: determinism, range, position/time variance, seed difference), exported from src/core/index.ts. npm test passes 9/9.
+- 2026-12-01 14:36 Step 4 done: Implemented heatAt(x,y,t,seed) in src/core/heat.ts (deterministic seeded sum of sines, mapped to [0,1]), added heat.test.ts (4 tests), exported from src/core/index.ts. npm test passes 13/13.
