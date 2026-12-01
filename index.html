@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TideForge</title>
+    <link rel="stylesheet" href="/src/ui/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>TideForge</h1>
+        <p class="tagline">Tide pressure and heat shape movement.</p>
+      </header>
+      <div id="hud">
+        <span id="hud-time">t=0.00</span>
+        <span id="hud-energy">energy=100</span>
+        <span id="hud-tide">tide=0.00</span>
+        <span id="hud-heat">heat=0.00</span>
+      </div>
+      <canvas id="game" width="960" height="540"></canvas>
+      <footer>
+        <label>seed <input id="seed" type="number" value="1" /></label>
+        <button id="reset">Reset</button>
+        <label><input id="pause" type="checkbox" /> pause</label>
+      </footer>
+    </main>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
